@@ -1,0 +1,62 @@
+import { useState } from 'react';
+import { Highlight, themes } from 'prism-react-renderer';
+import { Check, Copy, FileCode } from 'lucide-react';
+import { toast } from 'sonner';
+import type { ElementCodeFile } from '../types/element';
+
+interface CodeViewerProps {
+  files: ElementCodeFile[];
+}
+
+export function CodeViewer({ files }: CodeViewerProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [copied, setCopied] = useState(false);
+
+  const safeIndex = Math.min(activeIndex, Math.max(files.length - 1, 0));
+  const currentFile = files[safeIndex];
+
+  if (!currentFile) {
+    return (
+      <div className="border-[3px] border-black bg-poster p-6 text-sm font-medium text-ink-muted">
+        No source files attached
+      </div>
+    );
+  }
+
+  const lineCount = currentFile.code.trimEnd().split('\n').length;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(currentFile.code);
+      setCopied(true);
+      toast.success(`Copied ${currentFile.name}`);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      toast.error('Unable to copy. Select the code and copy manually.');
+    }
+  };
+
+  return (
+    <div className="overflow-hidden border-[3px] border-black bg-black shadow-[8px_8px_0_#0c0c0c]">
+      <div className="flex items-center justify-between border-b-2 border-poster/20 bg-black px-3">
+        <div
+          className="flex min-w-0 items-center gap-1 overflow-x-auto overscroll-contain py-2"
+          role="tablist"
+          aria-label="Source files"
+        >
+          {files.map((file, idx) => {
+            const isActive = idx === safeIndex;
+            return (
+              <button
+                key={file.name}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveIndex(idx)}
+                className={`pressable flex h-8 shrink-0 items-center gap-2 border-2 px-3 font-mono text-xs whitespace-nowrap ${
+                  isActive
+                    ? 'border-signal bg-signal font-medium text-black'
+                    : 'border-transparent text-poster/75 hover:border-yellow hover:text-yellow'
+                }`}
+              >
+                <FileCode className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
