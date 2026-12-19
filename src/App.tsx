@@ -122,3 +122,125 @@ export function App() {
   const showSidebar = route.page === 'components' || route.page === 'element';
   const activeSection: ActiveNavSection =
     route.page === 'element' ? 'components' : route.page;
+
+  const handleSelectElement = (id: string | null) => {
+    if (id) navigate({ page: 'element', id });
+    else navigate({ page: 'components', category: 'All' });
+  };
+
+  return (
+    <div className="flex min-h-screen w-full flex-col bg-poster text-black">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
+      <Navbar
+        totalCount={ELEMENTS.length}
+        activeSection={activeSection}
+        showDesktopSidebar={showSidebar}
+        onHome={() => navigate({ page: 'home' })}
+        onComponents={() => navigate({ page: 'components', category: 'All' })}
+        onDocs={() => navigate({ page: 'docs' })}
+        onChangelog={() => navigate({ page: 'changelog' })}
+        onToggleSidebar={() => setMobileMenuOpen((open) => !open)}
+      />
+
+      <div className="flex w-full flex-1">
+        <Sidebar
+          elements={ELEMENTS}
+          selectedId={selectedId}
+          activeSection={activeSection}
+          showDesktopRail={showSidebar}
+          mobileOpen={mobileMenuOpen}
+          onCloseMobile={() => setMobileMenuOpen(false)}
+          onSelect={handleSelectElement}
+          onHome={() => navigate({ page: 'home' })}
+          onComponents={() => navigate({ page: 'components', category: 'All' })}
+          onDocs={() => navigate({ page: 'docs' })}
+          onChangelog={() => navigate({ page: 'changelog' })}
+        />
+
+        <main id="main-content" tabIndex={-1} className="flex min-w-0 flex-1 flex-col outline-none">
+          {route.page === 'home' && (
+            <LandingPage
+              elements={ELEMENTS}
+              onBrowseAll={(category = 'All') =>
+                navigate({ page: 'components', category })
+              }
+              onSelectElement={(id) => navigate({ page: 'element', id })}
+              onOpenDocs={() => navigate({ page: 'docs' })}
+            />
+          )}
+
+          {route.page === 'components' && (
+            <CatalogView
+              key={route.category}
+              elements={ELEMENTS}
+              initialCategory={route.category}
+              onSelect={(id) => navigate({ page: 'element', id })}
+            />
+          )}
+
+          {route.page === 'element' && selectedElement && (
+            <ComponentPage
+              key={selectedElement.id}
+              element={selectedElement}
+              plateNumber={selectedIndex + 1}
+              onSelect={handleSelectElement}
+            />
+          )}
+
+          {route.page === 'docs' && (
+            <DocsPage
+              totalElements={ELEMENTS.length}
+              zeroDepCount={zeroDepCount}
+              onBrowseAll={() =>
+                navigate({ page: 'components', category: 'All' })
+              }
+            />
+          )}
+
+          {route.page === 'changelog' && <ChangelogPage />}
+
+          {route.page === 'policy' && (
+            <PolicyPage
+              slug={route.slug}
+              onSelectPolicy={(slug) => navigate({ page: 'policy', slug })}
+            />
+          )}
+        </main>
+      </div>
+
+      <Footer
+        totalCount={ELEMENTS.length}
+        presentCategories={presentCategories}
+        onHome={() => navigate({ page: 'home' })}
+        onBrowseAll={(category = 'All') =>
+          navigate({ page: 'components', category })
+        }
+        onOpenDocs={() => navigate({ page: 'docs' })}
+        onOpenChangelog={() => navigate({ page: 'changelog' })}
+        onOpenPolicy={(slug) => navigate({ page: 'policy', slug })}
+      />
+
+      <Toaster
+        theme="light"
+        position="bottom-right"
+        offset={20}
+        mobileOffset={16}
+        toastOptions={{
+          style: {
+            background: '#0c0c0c',
+            border: '2px solid #0c0c0c',
+            borderRadius: '0px',
+            color: '#ffd60a',
+            fontFamily: '"Martian Mono", ui-monospace, monospace',
+            fontSize: '0.75rem',
+          },
+        }}
+      />
+    </div>
+  );
+}
+
+export default App;
