@@ -128,3 +128,160 @@
 }
 
 .btn-black {
+  background-color: var(--ink);
+  color: var(--bg-poster);
+  border: 2.5px solid var(--ink);
+  transition:
+    background-color 140ms var(--ease-out),
+    color 140ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.btn-black:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.btn-poster {
+  background-color: var(--bg-poster);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  transition:
+    background-color 140ms var(--ease-out),
+    color 140ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.btn-poster:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.pressable {
+  transition:
+    background-color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out),
+    color 140ms var(--ease-out),
+    box-shadow 140ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.pressable:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-signal:not(:disabled):hover {
+    background-color: var(--ink);
+    color: var(--bg-yellow);
+  }
+  .btn-black:not(:disabled):hover {
+    background-color: var(--bg-yellow);
+    color: var(--ink);
+  }
+  .btn-poster:not(:disabled):hover {
+    background-color: var(--ink);
+    color: var(--bg-poster);
+  }
+  .arrow-nudge {
+    transition: transform 160ms var(--ease-out);
+  }
+  .group:hover .arrow-nudge {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Interruptible mobile drawer & scrim */
+.drawer-scrim {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 220ms var(--ease-out),
+    visibility 220ms var(--ease-out);
+}
+
+.drawer-scrim[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.drawer-panel {
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform 300ms var(--ease-drawer),
+    visibility 300ms var(--ease-drawer);
+}
+
+.drawer-panel[data-open="true"] {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+@keyframes slam {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-only {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-slam {
+    animation: slam 280ms var(--ease-out) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slam {
+    animation: fade-only 180ms ease both;
+  }
+  .drawer-panel {
+    transform: none;
+    opacity: 0;
+    transition:
+      opacity 180ms ease,
+      visibility 180ms ease;
+  }
+  .drawer-panel[data-open="true"] {
+    opacity: 1;
+  }
+  .btn-signal:not(:disabled):active,
+  .btn-black:not(:disabled):active,
+  .btn-poster:not(:disabled):active,
+  .pressable:not(:disabled):active {
+    transform: none;
+  }
+  .arrow-nudge,
+  .group:hover .arrow-nudge {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  header {
+    background-color: var(--bg-poster);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-poster);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--signal);
+}
