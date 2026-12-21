@@ -94,3 +94,4 @@ export function getGroupedElements(items: StoredElement[]) {
     }
   }
   return groups;
+}
