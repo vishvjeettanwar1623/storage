@@ -189,3 +189,237 @@ export function CardThumbnail({ id }: CardThumbnailProps) {
           <div className="absolute bottom-8 left-1/2 h-1.5 w-1.5 rounded-full bg-white/90 shadow-[0_0_8px_#fff]" />
         </div>
       );
+
+    case 'knit':
+      return (
+        <div className="relative h-full w-full overflow-hidden bg-[#2b2633]">
+          <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,rgba(244,241,236,0.16)_0_6px,transparent_6px_14px),repeating-linear-gradient(-45deg,rgba(244,241,236,0.16)_0_6px,transparent_6px_14px)]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#120f17]/80 via-transparent to-[#120f17]/40" />
+        </div>
+      );
+
+    case 'feedback-widget':
+      return (
+        <div className="relative flex h-full w-full items-center justify-end overflow-hidden bg-[#0a0a10] pr-0">
+          <div className="flex h-20 w-28 items-center rounded-l-2xl border border-r-0 border-white/15 bg-white/[0.08] p-3 backdrop-blur-md">
+            <div className="flex w-full flex-col gap-1.5">
+              <span className="h-2 w-12 rounded-full bg-violet-400/70" />
+              <span className="h-2 w-full rounded bg-white/15" />
+              <span className="h-2 w-4/5 rounded bg-white/10" />
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'launch-covers':
+      return (
+        <div className="relative flex h-full w-full items-center justify-center bg-[#09090f]">
+          <div className="flex h-20 w-36 flex-col items-center justify-end overflow-hidden rounded-lg border border-white/15 bg-gradient-to-b from-violet-900/60 to-zinc-950 p-2">
+            <span className="mb-2 h-1.5 w-16 rounded-full bg-white/80" />
+            <div className="h-10 w-24 rounded-t-md border border-b-0 border-white/20 bg-zinc-900" />
+          </div>
+        </div>
+      );
+
+    case 'not-found-404':
+      return (
+        <div className="relative flex h-full w-full items-center justify-center bg-[#08090f]">
+          <span className="bg-gradient-to-b from-sky-300 via-blue-500 to-indigo-700/20 bg-clip-text text-5xl font-black tracking-tight text-transparent">
+            404
+          </span>
+        </div>
+      );
+
+    case 'folding-fan':
+      return (
+        <div className="relative flex h-full w-full items-end justify-center overflow-hidden bg-[#0e0d0c] pb-2">
+          <svg viewBox="-120 -115 240 125" className="h-28 w-52">
+            {[-56, -28, 0, 28, 56].map((deg, i) => (
+              <g key={deg} transform={`rotate(${deg})`}>
+                <path
+                  d="M-14 -36 L-22 -102 A104 104 0 0 1 22 -102 L14 -36 Z"
+                  fill={i === 2 ? '#9d3f37' : i % 2 ? '#d6ccb8' : '#e8dfcd'}
+                  stroke="#6b4329"
+                  strokeWidth="1.5"
+                />
+              </g>
+            ))}
+            <circle r="6" fill="#9d3f37" />
+          </svg>
+        </div>
+      );
+
+    case 'fusuma-layers':
+      return (
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#e4dccb]">
+          <div className="absolute inset-y-0 left-0 w-1/3 border-r-4 border-[#1b1512] bg-[#cfc4ad]" />
+          <div className="absolute inset-y-0 right-0 w-1/3 border-l-4 border-[#1b1512] bg-[#cfc4ad]" />
+          <div className="h-24 w-24 rounded-t-full border-4 border-[#69625a] bg-[#8d857a]/35" />
+          <span className="absolute left-[29%] h-3 w-3 rounded-full border-2 border-[#1b1512] bg-[#9d3f37]" />
+          <span className="absolute right-[29%] h-3 w-3 rounded-full border-2 border-[#1b1512] bg-[#9d3f37]" />
+        </div>
+      );
+
+    case 'moving-type':
+      return (
+        <div className="relative flex h-full w-full flex-col items-center justify-center gap-3 bg-[#e4dccb]">
+          <div className="flex items-center gap-1.5">
+            {['P', 'R', 'E', 'S', 'S'].map((ch, i) => (
+              <span
+                key={ch}
+                className="flex h-9 w-8 items-center justify-center rounded border border-[#1d1a18] text-sm font-bold"
+                style={
+                  i === 2
+                    ? {
+                        background: 'linear-gradient(145deg,#77716a,#34302c)',
+                        color: '#e8dfcd',
+                        transform: 'translateY(-4px) rotate(-6deg)',
+                      }
+                    : { background: 'transparent', color: '#171412', borderColor: 'transparent' }
+                }
+              >
+                {ch}
+              </span>
+            ))}
+          </div>
+          <span className="h-1 w-24 bg-[#9d3f37]" />
+        </div>
+      );
+
+    case 'paper-lanterns':
+      return (
+        <div className="relative flex h-full w-full items-start justify-center gap-4 overflow-hidden bg-[#0e0d0c]">
+          {[22, 34, 18].map((cord, i) => (
+            <div key={i} className="flex flex-col items-center">
+              <span className="w-px bg-[#6d665b]" style={{ height: cord }} />
+              <span
+                className="flex h-12 w-9 items-center justify-center rounded-[46%] border-y-4 border-[#241a14]"
+                style={{
+                  backgroundColor: i === 1 ? '#f0d9ab' : '#3a352d',
+                  boxShadow: i === 1 ? '0 0 22px 2px rgba(214,120,70,0.45)' : 'none',
+                }}
+              />
+            </div>
+          ))}
+        </div>
+      );
+
+    case 'red-thread':
+      return (
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0e0d0c]">
+          <svg viewBox="0 0 200 120" className="h-full w-full">
+            <path
+              d="M100 0 C65 25, 135 45, 72 60 C115 78, 85 95, 130 120"
+              fill="none"
+              stroke="#a8453c"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <circle cx="72" cy="60" r="4" fill="#c4554a" />
+            <ellipse cx="64" cy="56" rx="7" ry="4" transform="rotate(30 64 56)" fill="none" stroke="#c4554a" strokeWidth="1.5" />
+            <ellipse cx="80" cy="56" rx="7" ry="4" transform="rotate(-30 80 56)" fill="none" stroke="#c4554a" strokeWidth="1.5" />
+            <circle cx="114" cy="100" r="3.5" fill="#fbf7ee" />
+          </svg>
+        </div>
+      );
+
+    case 'woodblock-print':
+      return (
+        <div className="relative flex h-full w-full items-center justify-center bg-[#0e0d0c]">
+          <div className="relative h-24 w-20 overflow-hidden bg-[#e8dfcd] shadow-lg">
+            <span className="absolute top-3 right-3 h-5 w-5 rounded-full bg-[#9d3f37]" />
+            <svg viewBox="0 0 80 96" className="h-full w-full">
+              <path d="M0 72 L24 44 L44 62 L62 40 L80 68 V96 H0 Z" fill="#646a70" opacity="0.7" />
+              <path d="M0 80 Q25 68 50 78 T80 74 V96 H0 Z" fill="#1b1816" />
+            </svg>
+            <span className="absolute right-2 bottom-2 h-3 w-3 bg-[#9d3f37]" />
+          </div>
+        </div>
+      );
+
+    case 'work-constellation':
+      return (
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#e4dccb]">
+          <svg viewBox="0 0 220 120" className="h-full w-full">
+            <path d="M30 85 Q65 30 90 38 Q120 72 150 66 Q175 28 195 45" fill="none" stroke="#2a2521" strokeWidth="1.5" />
+            <circle cx="30" cy="85" r="5.5" fill="#171412" />
+            <circle cx="90" cy="38" r="7" fill="#9d3f37" />
+            <circle cx="150" cy="66" r="5" fill="#171412" />
+            <circle cx="195" cy="45" r="6" fill="#171412" />
+          </svg>
+        </div>
+      );
+
+    case 'ferrofluid':
+      return (
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#dcd8d0]">
+          <svg viewBox="-60 -60 120 120" className="h-28 w-28">
+            <circle r="30" fill="#111111" />
+            {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+              <polygon
+                key={deg}
+                points="-4,-24 0,-42 4,-24"
+                fill="#111111"
+                transform={`rotate(${deg})`}
+              />
+            ))}
+            <ellipse cx="-10" cy="-12" rx="9" ry="5" fill="#f1ece2" opacity="0.55" transform="rotate(-30 -10 -12)" />
+          </svg>
+        </div>
+      );
+
+    case 'frosted-glass':
+      return (
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#1b2429]">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_35%,#a8402f_0%,transparent_45%),radial-gradient(circle_at_78%_28%,#c98a3d_0%,transparent_42%),radial-gradient(circle_at_68%_78%,#2f5d66_0%,transparent_45%)] opacity-80" />
+          <div className="absolute inset-0 bg-[#becdd4]/30 backdrop-blur-[2px]" />
+          <div className="relative h-14 w-28 rounded-full bg-[#0e1114]/65 shadow-[0_0_24px_12px_rgba(14,17,20,0.45)]" />
+          <span className="absolute top-6 right-12 h-2.5 w-2 rounded-full bg-white/80" />
+          <span className="absolute bottom-8 left-14 h-3 w-2.5 rounded-full bg-white/75" />
+        </div>
+      );
+
+    case 'ink-in-water':
+      return (
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#e8dfcc]">
+          <div className="absolute -left-6 h-24 w-28 rounded-[58%_42%_48%_52%] bg-[#191613]/85 blur-[1px]" />
+          <div className="absolute right-10 bottom-4 h-12 w-12 rounded-full bg-[#9d3f37]/80" />
+          <span className="relative font-serif text-2xl font-bold tracking-[0.14em] text-[#171412]">
+            INK
+          </span>
+        </div>
+      );
+
+    case 'sand-writing':
+      return (
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#17110c]">
+          <div className="flex flex-col items-center gap-1.5">
+            <span className="font-serif text-3xl font-bold tracking-wider text-[#be9a70]">
+              2026
+            </span>
+            <span className="h-0.5 w-24 bg-[#be9a70]/45" />
+            <span className="h-0.5 w-16 bg-[#be9a70]/30" />
+          </div>
+        </div>
+      );
+
+    case 'shatter-glass':
+      return (
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#07090a]">
+          <svg viewBox="0 0 220 120" className="h-full w-full">
+            <rect x="28" y="16" width="164" height="88" fill="#182023" stroke="#d2ebe6" strokeOpacity="0.45" />
+            <path d="M110 60 L28 24 M110 60 L75 16 M110 60 L150 16 M110 60 L192 42 M110 60 L185 104 M110 60 L118 104 M110 60 L44 104" stroke="#dcf5f0" strokeWidth="1.2" opacity="0.75" />
+            <polygon points="110,60 150,16 192,42" fill="#dcf5f0" opacity="0.16" />
+            <circle cx="110" cy="60" r="3" fill="#ffffff" />
+          </svg>
+        </div>
+      );
+
+    default:
+      return (
+        <div className="bg-dot-matrix relative flex h-full w-full items-center justify-center bg-[#09090f]">
+          <div className="h-12 w-12 rounded-xl border border-white/15 bg-white/[0.06]" />
+        </div>
+      );
+  }
+}
