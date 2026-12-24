@@ -60,3 +60,68 @@ export function CodeViewer({ files }: CodeViewerProps) {
                 }`}
               >
                 <FileCode className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                <span>{file.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="ms-3 flex shrink-0 items-center gap-3">
+          <span className="hidden font-mono text-xs text-ink-on-dark tabular-nums sm:inline">
+            {lineCount} {lineCount === 1 ? 'line' : 'lines'}
+          </span>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="pressable flex h-8 items-center gap-2 border-2 border-yellow bg-transparent px-3 font-mono text-xs font-medium text-yellow uppercase hover:bg-yellow hover:text-black"
+          >
+            {copied ? (
+              <>
+                <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                <span>Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                <span>Copy</span>
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={`Source code for ${currentFile.name}`}
+        className="max-h-[640px] overflow-auto overscroll-contain bg-black p-4 text-[0.8125rem] leading-[1.65]"
+      >
+        <Highlight
+          theme={themes.vsDark}
+          code={currentFile.code.trimEnd()}
+          language={currentFile.language}
+        >
+          {({ className, style, tokens, getLineProps, getTokenProps }) => (
+            <pre
+              className={`${className} m-0 !bg-transparent font-mono`}
+              style={{ ...style, background: 'transparent' }}
+            >
+              {tokens.map((line, i) => (
+                <div key={i} {...getLineProps({ line })} className="table-row">
+                  <span className="table-cell select-none pe-5 text-end text-xs text-poster/35 tabular-nums">
+                    {i + 1}
+                  </span>
+                  <span className="table-cell">
+                    {line.map((token, key) => (
+                      <span key={key} {...getTokenProps({ token })} />
+                    ))}
+                  </span>
+                </div>
+              ))}
+            </pre>
+          )}
+        </Highlight>
+      </div>
+    </div>
+  );
+}
