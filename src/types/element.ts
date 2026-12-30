@@ -1,0 +1,30 @@
+import type { ComponentType } from 'react';
+
+export type ElementCategory =
+  | 'Text Animations'
+  | 'Animations'
+  | 'Components'
+  | 'Backgrounds'
+  | 'UI Blocks'
+  | 'Other';
+
+export interface ElementCodeFile {
+  name: string;
+  language: 'tsx' | 'ts' | 'jsx' | 'js' | 'css';
+  code: string;
+}
+
+export interface StoredElement {
+  id: string;
+  name: string;
+  category: ElementCategory;
+  description: string;
+  /** Extra npm packages required by this element (e.g. ['framer-motion', 'three']) */
+  dependencies?: string[];
+  /** Raw source files shown in the Code tab */
+  files: ElementCodeFile[];
+  /** Live interactive demo component rendered in the Preview tab */
+  component: ComponentType;
+  /** Optional stage background preference */
+  defaultStage?: 'dark' | 'light' | 'grid';
+}
