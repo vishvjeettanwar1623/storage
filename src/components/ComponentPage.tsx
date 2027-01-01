@@ -6,37 +6,24 @@ import {
   Copy,
   Eye,
   FileCode,
-  Grid,
   Maximize2,
   Minimize2,
-  Moon,
-  RotateCw,
-  Sun,
   Terminal,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { recordCopy } from '../lib/analytics';
+import { loadElement } from '../registry';
+import type { ElementMeta, StoredElement } from '../types/element';
 import { CodeViewer } from './CodeViewer';
-import type { StoredElement } from '../types/element';
+import { PreviewErrorBoundary } from './PreviewErrorBoundary';
 
 type ViewTab = 'preview' | 'code';
-type StageTheme = 'dark' | 'grid' | 'light';
 type PackageManager = 'npm' | 'pnpm' | 'bun';
 
 interface ComponentPageProps {
-  element: StoredElement;
+  element: ElementMeta;
   plateNumber: number;
   onSelect: (id: string | null) => void;
-}
-
-function getStageClasses(stage: StageTheme) {
-  switch (stage) {
-    case 'light':
-      return 'bg-[#f8f8f6] text-[#0c0c0c]';
-    case 'grid':
-      return 'bg-[#0c0c0c] text-[#f8f8f6] [background-image:linear-gradient(to_right,rgba(255,214,10,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,214,10,0.08)_1px,transparent_1px)] [background-size:24px_24px]';
-    default:
-      return 'bg-[#0c0c0c] text-[#f8f8f6]';
-  }
 }
 
 export function ComponentPage({
@@ -45,11 +32,36 @@ export function ComponentPage({
   onSelect,
 }: ComponentPageProps) {
   const [activeTab, setActiveTab] = useState<ViewTab>('preview');
-  const [stage, setStage] = useState<StageTheme>(element.defaultStage ?? 'dark');
-  const [previewKey, setPreviewKey] = useState(0);
   const [pm, setPm] = useState<PackageManager>('npm');
   const [copiedInstall, setCopiedInstall] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [loaded, setLoaded] = useState<StoredElement | null>(null);
+  const [loadError, setLoadError] = useState(false);
+
+  const stageClass =
+    (element.defaultStage ?? 'dark') === 'light'
+      ? 'bg-[#f8f8f6] text-[#0c0c0c]'
+      : 'bg-[#0c0c0c] text-[#f8f8f6]';
+
+  useEffect(() => {
+    let cancelled = false;
+    loadElement(element.id)
+      .then((mod) => {
+        if (cancelled) return;
+        if (mod) {
+          setLoaded(mod);
+          setLoadError(false);
+        } else {
+          setLoadError(true);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setLoadError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [element.id]);
 
   useEffect(() => {
     if (!isFullscreen) return undefined;
@@ -79,6 +91,7 @@ export function ComponentPage({
     if (!installCmd) return;
     try {
       await navigator.clipboard.writeText(installCmd);
+      recordCopy(element.id);
       setCopiedInstall(true);
       toast.success('Install command copied');
       window.setTimeout(() => setCopiedInstall(false), 1800);
@@ -139,10 +152,11 @@ export function ComponentPage({
                 role="tab"
                 aria-selected={activeTab === 'preview'}
                 onClick={() => setActiveTab('preview')}
-                className={`pressable flex h-10 items-center gap-2 px-4 font-mono text-xs font-medium tracking-[0.06em] uppercase ${activeTab === 'preview'
-                  ? 'bg-black text-yellow'
-                  : 'text-black hover:bg-yellow'
-                  }`}
+                className={`pressable flex h-10 items-center gap-2 px-4 font-mono text-xs font-medium tracking-[0.06em] uppercase ${
+                  activeTab === 'preview'
+                    ? 'bg-black text-yellow'
+                    : 'text-black hover:bg-yellow'
+                }`}
               >
                 <Eye className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
                 <span>Preview</span>
@@ -152,10 +166,11 @@ export function ComponentPage({
                 role="tab"
                 aria-selected={activeTab === 'code'}
                 onClick={() => setActiveTab('code')}
-                className={`pressable flex h-10 items-center gap-2 border-s-[3px] border-black px-4 font-mono text-xs font-medium tracking-[0.06em] uppercase ${activeTab === 'code'
-                  ? 'bg-black text-yellow'
-                  : 'text-black hover:bg-yellow'
-                  }`}
+                className={`pressable flex h-10 items-center gap-2 border-s-[3px] border-black px-4 font-mono text-xs font-medium tracking-[0.06em] uppercase ${
+                  activeTab === 'code'
+                    ? 'bg-black text-yellow'
+                    : 'text-black hover:bg-yellow'
+                }`}
               >
                 <Code2 className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
                 <span>Code</span>
@@ -164,49 +179,6 @@ export function ComponentPage({
 
             {activeTab === 'preview' && (
               <div className="flex items-center gap-2">
-                <div
-                  className="inline-flex items-center border-[3px] border-black bg-poster"
-                  role="group"
-                  aria-label="Preview stage background"
-                >
-                  {(
-                    [
-                      { id: 'dark', label: 'Dark stage', Icon: Moon },
-                      { id: 'grid', label: 'Grid stage', Icon: Grid },
-                      { id: 'light', label: 'Light stage', Icon: Sun },
-                    ] as const
-                  ).map(({ id, label, Icon }, i) => (
-                    <button
-                      key={id}
-                      type="button"
-                      title={label}
-                      aria-label={label}
-                      aria-pressed={stage === id}
-                      onClick={() => setStage(id)}
-                      className={`pressable flex h-10 w-10 shrink-0 items-center justify-center ${i > 0 ? 'border-s-2 border-black' : ''
-                        } ${stage === id
-                          ? 'bg-black text-yellow'
-                          : 'text-black hover:bg-yellow'
-                        }`}
-                    >
-                      <Icon className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-                    </button>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  title="Replay preview"
-                  onClick={() => {
-                    setPreviewKey((k) => k + 1);
-                    toast('Preview replayed');
-                  }}
-                  className="btn-signal inline-flex h-[46px] items-center gap-2 px-4 font-mono text-xs font-medium tracking-[0.06em] uppercase"
-                >
-                  <RotateCw className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
-                  <span>Replay</span>
-                </button>
-
                 <button
                   type="button"
                   title="Fullscreen preview"
@@ -223,64 +195,18 @@ export function ComponentPage({
 
           {activeTab === 'preview' ? (
             <section
-              key={`${element.id}-${previewKey}`}
+              key={element.id}
               role={isFullscreen ? 'dialog' : undefined}
               aria-modal={isFullscreen ? 'true' : undefined}
               aria-label={isFullscreen ? `${element.name} fullscreen preview` : undefined}
               className={
                 isFullscreen
-                  ? `fixed inset-0 z-50 flex h-[100dvh] w-full items-center justify-center overflow-hidden ${getStageClasses(
-                      stage
-                    )}`
-                  : `relative flex h-[78vh] min-h-[680px] w-full items-center justify-center overflow-hidden border-[3px] border-black shadow-[8px_8px_0_#0c0c0c] ${getStageClasses(
-                      stage
-                    )}`
+                  ? `fixed inset-0 z-50 flex h-[100dvh] w-full items-center justify-center overflow-hidden ${stageClass}`
+                  : `relative flex h-[78vh] min-h-[680px] w-full items-center justify-center overflow-hidden border-[3px] border-black shadow-[8px_8px_0_#0c0c0c] ${stageClass}`
               }
             >
               {isFullscreen && (
                 <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
-                  <div
-                    className="inline-flex items-center border-2 border-black bg-poster"
-                    role="group"
-                    aria-label="Preview stage background"
-                  >
-                    {(
-                      [
-                        { id: 'dark', label: 'Dark stage', Icon: Moon },
-                        { id: 'grid', label: 'Grid stage', Icon: Grid },
-                        { id: 'light', label: 'Light stage', Icon: Sun },
-                      ] as const
-                    ).map(({ id, label, Icon }, i) => (
-                      <button
-                        key={id}
-                        type="button"
-                        title={label}
-                        aria-label={label}
-                        aria-pressed={stage === id}
-                        onClick={() => setStage(id)}
-                        className={`pressable flex h-9 w-9 shrink-0 items-center justify-center ${
-                          i > 0 ? 'border-s-2 border-black' : ''
-                        } ${
-                          stage === id
-                            ? 'bg-black text-yellow'
-                            : 'text-black hover:bg-yellow'
-                        }`}
-                      >
-                        <Icon className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-                      </button>
-                    ))}
-                  </div>
-
-                  <button
-                    type="button"
-                    title="Replay preview"
-                    onClick={() => setPreviewKey((k) => k + 1)}
-                    className="btn-signal inline-flex h-[40px] items-center gap-2 px-3 font-mono text-xs font-medium tracking-[0.06em] uppercase"
-                  >
-                    <RotateCw className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
-                    <span className="hidden sm:inline">Replay</span>
-                  </button>
-
                   <button
                     type="button"
                     title="Exit fullscreen (Esc)"
@@ -295,10 +221,34 @@ export function ComponentPage({
                 </div>
               )}
 
-              <element.component />
+              {loadError ? (
+                <div className="flex flex-col items-center gap-2 p-6 text-center font-mono text-xs">
+                  <span>Unable to load preview chunk.</span>
+                  <button
+                    type="button"
+                    onClick={() => window.location.reload()}
+                    className="btn-signal px-4 py-2 uppercase"
+                  >
+                    Reload page
+                  </button>
+                </div>
+              ) : loaded ? (
+                <PreviewErrorBoundary key={element.id} elementName={element.name}>
+                  <loaded.component />
+                </PreviewErrorBoundary>
+              ) : (
+                <div className="flex items-center gap-2.5 font-mono text-xs uppercase opacity-65">
+                  <span className="h-2.5 w-2.5 animate-pulse bg-current" aria-hidden="true" />
+                  <span>Loading preview…</span>
+                </div>
+              )}
             </section>
+          ) : loaded ? (
+            <CodeViewer files={loaded.files} onCopy={() => recordCopy(element.id)} />
           ) : (
-            <CodeViewer files={element.files} />
+            <div className="flex h-64 items-center justify-center border-[3px] border-black bg-black font-mono text-xs text-poster/70 uppercase">
+              {loadError ? 'Unable to load source code.' : 'Loading source…'}
+            </div>
           )}
         </div>
 
@@ -323,10 +273,11 @@ export function ComponentPage({
                         key={manager}
                         type="button"
                         onClick={() => setPm(manager)}
-                        className={`pressable px-2 py-1 font-mono text-[0.625rem] font-medium uppercase ${pm === manager
-                          ? 'bg-signal text-black'
-                          : 'text-poster/75 hover:text-yellow'
-                          }`}
+                        className={`pressable px-2 py-1 font-mono text-[0.625rem] font-medium uppercase ${
+                          pm === manager
+                            ? 'bg-signal text-black'
+                            : 'text-poster/75 hover:text-yellow'
+                        }`}
                       >
                         {manager}
                       </button>
@@ -369,18 +320,18 @@ export function ComponentPage({
 
             <div className="mt-5 border-t-2 border-black pt-4">
               <div className="mb-2.5 font-mono text-[0.625rem] font-medium tracking-[0.1em] text-black uppercase">
-                Source files ({element.files.length})
+                Source files ({element.fileNames.length})
               </div>
               <div className="flex flex-col gap-2">
-                {element.files.map((file) => (
+                {element.fileNames.map((fileName) => (
                   <button
-                    key={file.name}
+                    key={fileName}
                     type="button"
                     onClick={() => setActiveTab('code')}
                     className="btn-poster inline-flex h-9 w-full items-center gap-2 px-3 text-start font-mono text-xs font-medium"
                   >
                     <FileCode className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
-                    <span className="truncate">{file.name}</span>
+                    <span className="truncate">{fileName}</span>
                   </button>
                 ))}
               </div>

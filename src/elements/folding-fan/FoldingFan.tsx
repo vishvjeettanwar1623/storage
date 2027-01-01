@@ -139,7 +139,7 @@ export default function FoldingFan({ projects = DEFAULT_PROJECTS }: FoldingFanPr
           <a
             href={current.url}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             style={{ color: '#d9796f', fontSize: 13 }}
           >
             Open project

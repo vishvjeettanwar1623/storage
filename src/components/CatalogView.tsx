@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { CATEGORY_ORDER } from '../registry';
-import type { ElementCategory, StoredElement } from '../types/element';
+import type { ElementCategory, ElementMeta } from '../types/element';
 import { CardThumbnail } from './CardThumbnail';
 
 interface CatalogViewProps {
-  elements: StoredElement[];
+  elements: ElementMeta[];
   initialCategory?: 'All' | ElementCategory;
   onSelect: (id: string) => void;
 }
@@ -42,8 +42,8 @@ export function CatalogView({
               {activeCategory === 'All' ? 'Full catalog' : activeCategory}
             </h1>
             <p className="mt-3 max-w-[56ch] text-base font-medium leading-[1.45] text-black">
-              Click any poster frame to test it live across dark, grid, and
-              light stages and copy the TypeScript source.
+              Click any element to inspect it live, open fullscreen, and copy
+              the TypeScript source.
             </p>
           </div>
 
@@ -160,8 +160,8 @@ export function CatalogView({
 
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t-2 border-black pt-2.5 font-mono text-[0.625rem] font-medium uppercase tabular-nums group-hover:border-yellow/40">
                       <span>
-                        {plate} · {item.files.length}{' '}
-                        {item.files.length === 1 ? 'file' : 'files'}
+                        {plate} · {item.fileNames.length}{' '}
+                        {item.fileNames.length === 1 ? 'file' : 'files'}
                       </span>
                       <span className="truncate">
                         {depsCount > 0 ? item.dependencies!.slice(0, 2).join(', ') : '0 deps'}

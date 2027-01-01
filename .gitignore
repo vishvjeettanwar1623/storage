@@ -26,3 +26,6 @@ dist-ssr
 temp-folder
 .gemini
 .impeccable
+.env
+.env.*
+!.env.example

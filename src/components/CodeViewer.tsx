@@ -6,9 +6,10 @@ import type { ElementCodeFile } from '../types/element';
 
 interface CodeViewerProps {
   files: ElementCodeFile[];
+  onCopy?: () => void;
 }
 
-export function CodeViewer({ files }: CodeViewerProps) {
+export function CodeViewer({ files, onCopy }: CodeViewerProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
 
@@ -28,6 +29,7 @@ export function CodeViewer({ files }: CodeViewerProps) {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(currentFile.code);
+      onCopy?.();
       setCopied(true);
       toast.success(`Copied ${currentFile.name}`);
       window.setTimeout(() => setCopied(false), 1800);

@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 
 export type ElementCategory =
+  | 'New'
   | 'Text Animations'
   | 'Animations'
   | 'Components'
@@ -12,6 +13,20 @@ export interface ElementCodeFile {
   name: string;
   language: 'tsx' | 'ts' | 'jsx' | 'js' | 'css';
   code: string;
+}
+
+export interface ElementMeta {
+  id: string;
+  dir: string;
+  name: string;
+  category: ElementCategory;
+  description: string;
+  /** Extra npm packages required by this element (e.g. ['framer-motion', 'three']) */
+  dependencies?: string[];
+  /** Optional stage background preference */
+  defaultStage?: 'dark' | 'light' | 'grid';
+  /** Names of source files attached to this element */
+  fileNames: string[];
 }
 
 export interface StoredElement {

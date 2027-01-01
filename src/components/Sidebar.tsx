@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { getGroupedElements } from '../registry';
-import type { StoredElement } from '../types/element';
+import type { ElementMeta } from '../types/element';
 import type { ActiveNavSection } from './Navbar';
 
 interface SidebarProps {
-  elements: StoredElement[];
+  elements: ElementMeta[];
   selectedId: string | null;
   activeSection: ActiveNavSection;
   showDesktopRail: boolean;
@@ -15,7 +15,6 @@ interface SidebarProps {
   onHome: () => void;
   onComponents: () => void;
   onDocs: () => void;
-  onChangelog: () => void;
 }
 
 export function Sidebar({
@@ -29,7 +28,6 @@ export function Sidebar({
   onHome,
   onComponents,
   onDocs,
-  onChangelog,
 }: SidebarProps) {
   const grouped = getGroupedElements(elements);
 
@@ -51,7 +49,6 @@ export function Sidebar({
     { id: 'home', label: 'Index', onClick: () => { onHome(); onCloseMobile(); } },
     { id: 'components', label: 'Catalog', onClick: () => { onComponents(); onCloseMobile(); } },
     { id: 'docs', label: 'Docs', onClick: () => { onDocs(); onCloseMobile(); } },
-    { id: 'changelog', label: 'Log', onClick: () => { onChangelog(); onCloseMobile(); } },
   ];
 
   const navContent = (
@@ -178,15 +175,15 @@ export function Sidebar({
           onClick={onCloseMobile}
           aria-hidden="true"
         />
-        <aside
+        <div
           data-open={mobileOpen}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Catalog menu"
+          role={mobileOpen ? 'dialog' : undefined}
+          aria-modal={mobileOpen ? 'true' : undefined}
+          aria-label={mobileOpen ? 'Catalog menu' : undefined}
           className="drawer-panel relative z-10 h-full w-[280px] max-w-[85vw] border-e-[3px] border-black"
         >
           {navContent}
-        </aside>
+        </div>
       </div>
     </>
   );

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://ard.dev/schema/v1.json",
+  "version": "1.0",
+  "name": "LazyDev",
+  "description": "Building UI, minus the busywork. A catalog of 107 ready-to-copy React animations, WebGL shaders, backgrounds, interactive components, and UI blocks with clean TypeScript source code.",
+  "url": "https://lazydev-ui.vercel.app/",
+  "llms": "https://lazydev-ui.vercel.app/llms.txt",
+  "sitemap": "https://lazydev-ui.vercel.app/sitemap.xml",
+  "documentation": "https://lazydev-ui.vercel.app/docs"
+}

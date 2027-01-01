@@ -23,5 +23,5 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src"],
-  "exclude": ["src/elements/feedback-widget/server"]
+  "exclude": ["src/__tests__"]
 }

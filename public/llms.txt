@@ -1,0 +1,15 @@
+# LazyDev
+
+> Building UI, minus the busywork.
+
+LazyDev is a catalog of 107 ready-to-copy React animations, WebGL shaders, backgrounds, interactive components, and UI blocks with clean TypeScript source code and zero lock-in.
+
+## Main Pages
+
+- [Home](https://lazydev-ui.vercel.app/): Overview, featured plates, element index, and live usage analytics.
+- [Catalog](https://lazydev-ui.vercel.app/components): Browse and preview all 107 elements across New, Text Animations, Animations, Components, Backgrounds, and UI Blocks.
+- [Docs](https://lazydev-ui.vercel.app/docs): Installation, usage, and customization notes.
+
+## Full Index
+
+- [Sitemap](https://lazydev-ui.vercel.app/sitemap.xml): Complete list of all 107 element detail URLs (`/components/<element-id>`).

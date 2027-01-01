@@ -1,6 +1,6 @@
-import { Menu } from 'lucide-react';
+import { Menu, Search } from 'lucide-react';
 
-export type ActiveNavSection = 'home' | 'components' | 'docs' | 'changelog' | 'policy';
+export type ActiveNavSection = 'home' | 'components' | 'docs' | 'policy';
 
 interface NavbarProps {
   totalCount: number;
@@ -9,8 +9,8 @@ interface NavbarProps {
   onHome: () => void;
   onComponents: () => void;
   onDocs: () => void;
-  onChangelog: () => void;
   onToggleSidebar: () => void;
+  onOpenSearch: () => void;
 }
 
 export function Navbar({
@@ -20,14 +20,13 @@ export function Navbar({
   onHome,
   onComponents,
   onDocs,
-  onChangelog,
   onToggleSidebar,
+  onOpenSearch,
 }: NavbarProps) {
   const navItems: { id: ActiveNavSection; label: string; onClick: () => void }[] = [
     { id: 'home', label: 'Index', onClick: onHome },
     { id: 'components', label: `Catalog (${totalCount})`, onClick: onComponents },
     { id: 'docs', label: 'Docs', onClick: onDocs },
-    { id: 'changelog', label: 'Log', onClick: onChangelog },
   ];
 
   return (
@@ -51,7 +50,7 @@ export function Navbar({
               onClick={onHome}
               className="pressable shrink-0 bg-black px-2.5 py-1 font-display text-[1.5rem] leading-none tracking-[0.02em] text-yellow uppercase hover:bg-signal hover:text-black"
             >
-              elements
+              LazyDev
             </button>
           </div>
 
@@ -76,6 +75,16 @@ export function Navbar({
             })}
           </nav>
         </div>
+
+        <button
+          type="button"
+          onClick={onOpenSearch}
+          aria-label="Find faster here"
+          className="btn-poster inline-flex h-9 w-[176px] shrink-0 items-center justify-start gap-2.5 px-3.5 font-mono text-[0.6875rem] font-medium tracking-[0.06em] whitespace-nowrap uppercase sm:w-[240px]"
+        >
+          <Search className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+          <span>Find faster here</span>
+        </button>
       </div>
     </header>
   );

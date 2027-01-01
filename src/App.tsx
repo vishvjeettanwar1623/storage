@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Toaster } from 'sonner';
 import { CatalogView } from './components/CatalogView';
-import { ChangelogPage } from './components/ChangelogPage';
+import { CommandMenu } from './components/CommandMenu';
 import { ComponentPage } from './components/ComponentPage';
 import { DocsPage } from './components/DocsPage';
 import { Footer } from './components/Footer';
 import { LandingPage } from './components/LandingPage';
 import { Navbar, type ActiveNavSection } from './components/Navbar';
-import { POLICY_LIST, PolicyPage, type PolicySlug } from './components/PolicyPage';
+import { NotFoundPage } from './components/NotFoundPage';
+import { PolicyPage } from './components/PolicyPage';
+import { POLICY_LIST, type PolicySlug } from './data/policies';
 import { Sidebar } from './components/Sidebar';
 import { CATEGORY_ORDER, ELEMENTS } from './registry';
+import { recordVisit } from './lib/analytics';
 import type { ElementCategory } from './types/element';
 
 type Route =
@@ -17,14 +20,16 @@ type Route =
   | { page: 'components'; category: 'All' | ElementCategory }
   | { page: 'element'; id: string }
   | { page: 'docs' }
-  | { page: 'changelog' }
-  | { page: 'policy'; slug: PolicySlug };
+  | { page: 'policy'; slug: PolicySlug }
+  | { page: 'not-found' };
 
-function parseHash(): Route {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+function parsePath(): Route {
+  // Support legacy hash links like #/components/foo by reading them once
+  const hashRaw = window.location.hash.replace(/^#\/?/, '').trim();
+  const pathRaw = window.location.pathname.replace(/^\/+|\/+$/g, '').trim();
+  const raw = hashRaw || pathRaw;
   if (!raw || raw === 'home') return { page: 'home' };
   if (raw === 'docs') return { page: 'docs' };
-  if (raw === 'changelog') return { page: 'changelog' };
   if (raw === 'components') return { page: 'components', category: 'All' };
   if (raw.startsWith('components/')) {
     const id = raw.slice('components/'.length);
@@ -36,57 +41,76 @@ function parseHash(): Route {
     if (POLICY_LIST.some((p) => p.slug === slug)) return { page: 'policy', slug };
     return { page: 'policy', slug: 'privacy' };
   }
-  return { page: 'home' };
+  return { page: 'not-found' };
 }
 
-function toHash(route: Route): string {
+function toPath(route: Route): string {
   switch (route.page) {
     case 'home':
-      return '#/';
+      return '/';
     case 'components':
-      return '#/components';
+      return '/components';
     case 'element':
-      return `#/components/${route.id}`;
+      return `/components/${route.id}`;
     case 'docs':
-      return '#/docs';
-    case 'changelog':
-      return '#/changelog';
+      return '/docs';
     case 'policy':
-      return `#/policy/${route.slug}`;
+      return `/policy/${route.slug}`;
+    case 'not-found':
+      return window.location.pathname || '/404';
   }
 }
 
 function toTitle(route: Route): string {
   switch (route.page) {
     case 'home':
-      return 'ELEMENTS — Interactive React Library';
+      return 'LazyDev — Building UI, minus the busywork';
     case 'components':
-      return 'Catalog — ELEMENTS';
+      return 'Catalog — LazyDev';
     case 'element': {
       const match = ELEMENTS.find((el) => el.id === route.id);
-      return match ? `${match.name} — ELEMENTS` : 'Catalog — ELEMENTS';
+      return match ? `${match.name} — LazyDev` : 'Catalog — LazyDev';
     }
     case 'docs':
-      return 'Docs — ELEMENTS';
-    case 'changelog':
-      return 'Log — ELEMENTS';
+      return 'Docs — LazyDev';
     case 'policy': {
       const match = POLICY_LIST.find((p) => p.slug === route.slug);
-      return match ? `${match.label} — ELEMENTS` : 'Legal — ELEMENTS';
+      return match ? `${match.label} — LazyDev` : 'Legal — LazyDev';
     }
+    case 'not-found':
+      return '404 — LazyDev';
   }
 }
 
 export function App() {
-  const [route, setRoute] = useState<Route>(() => parseHash());
+  const [route, setRoute] = useState<Route>(() => parsePath());
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  // Normalize legacy #/... URLs to clean paths on first mount
+  useEffect(() => {
+    if (window.location.hash.startsWith('#/')) {
+      window.history.replaceState(null, '', toPath(parsePath()));
+    }
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const navigate = useCallback((next: Route) => {
     setRoute(next);
     setMobileMenuOpen(false);
-    const hash = toHash(next);
-    if (window.location.hash !== hash) {
-      window.history.pushState(null, '', hash);
+    const nextPath = toPath(next);
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState(null, '', nextPath);
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
@@ -96,12 +120,14 @@ export function App() {
   }, [route]);
 
   useEffect(() => {
-    const onPopState = () => setRoute(parseHash());
+    recordVisit();
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => setRoute(parsePath());
     window.addEventListener('popstate', onPopState);
-    window.addEventListener('hashchange', onPopState);
     return () => {
       window.removeEventListener('popstate', onPopState);
-      window.removeEventListener('hashchange', onPopState);
     };
   }, []);
 
@@ -121,7 +147,11 @@ export function App() {
 
   const showSidebar = route.page === 'components' || route.page === 'element';
   const activeSection: ActiveNavSection =
-    route.page === 'element' ? 'components' : route.page;
+    route.page === 'element'
+      ? 'components'
+      : route.page === 'not-found'
+        ? 'home'
+        : route.page;
 
   const handleSelectElement = (id: string | null) => {
     if (id) navigate({ page: 'element', id });
@@ -141,8 +171,8 @@ export function App() {
         onHome={() => navigate({ page: 'home' })}
         onComponents={() => navigate({ page: 'components', category: 'All' })}
         onDocs={() => navigate({ page: 'docs' })}
-        onChangelog={() => navigate({ page: 'changelog' })}
         onToggleSidebar={() => setMobileMenuOpen((open) => !open)}
+        onOpenSearch={() => setSearchOpen(true)}
       />
 
       <div className="flex w-full flex-1">
@@ -157,7 +187,6 @@ export function App() {
           onHome={() => navigate({ page: 'home' })}
           onComponents={() => navigate({ page: 'components', category: 'All' })}
           onDocs={() => navigate({ page: 'docs' })}
-          onChangelog={() => navigate({ page: 'changelog' })}
         />
 
         <main id="main-content" tabIndex={-1} className="flex min-w-0 flex-1 flex-col outline-none">
@@ -200,12 +229,17 @@ export function App() {
             />
           )}
 
-          {route.page === 'changelog' && <ChangelogPage />}
-
           {route.page === 'policy' && (
             <PolicyPage
               slug={route.slug}
               onSelectPolicy={(slug) => navigate({ page: 'policy', slug })}
+            />
+          )}
+
+          {route.page === 'not-found' && (
+            <NotFoundPage
+              onHome={() => navigate({ page: 'home' })}
+              onBrowseAll={() => navigate({ page: 'components', category: 'All' })}
             />
           )}
         </main>
@@ -219,9 +253,20 @@ export function App() {
           navigate({ page: 'components', category })
         }
         onOpenDocs={() => navigate({ page: 'docs' })}
-        onOpenChangelog={() => navigate({ page: 'changelog' })}
         onOpenPolicy={(slug) => navigate({ page: 'policy', slug })}
       />
+
+      {searchOpen && (
+        <CommandMenu
+          open
+          elements={ELEMENTS}
+          onClose={() => setSearchOpen(false)}
+          onSelect={(id) => {
+            setSearchOpen(false);
+            handleSelectElement(id);
+          }}
+        />
+      )}
 
       <Toaster
         theme="light"

@@ -1,6 +1,6 @@
 import { CATEGORY_ORDER } from '../registry';
 import type { ElementCategory } from '../types/element';
-import { POLICY_LIST, type PolicySlug } from './PolicyPage';
+import { POLICY_LIST, type PolicySlug } from '../data/policies';
 
 interface FooterProps {
   totalCount: number;
@@ -8,7 +8,6 @@ interface FooterProps {
   onHome: () => void;
   onBrowseAll: (category?: 'All' | ElementCategory) => void;
   onOpenDocs: () => void;
-  onOpenChangelog: () => void;
   onOpenPolicy: (slug: PolicySlug) => void;
 }
 
@@ -18,7 +17,6 @@ export function Footer({
   onHome,
   onBrowseAll,
   onOpenDocs,
-  onOpenChangelog,
   onOpenPolicy,
 }: FooterProps) {
   const orderedCategories = CATEGORY_ORDER.filter((c) =>
@@ -35,11 +33,11 @@ export function Footer({
               onClick={onHome}
               className="pressable bg-black px-3 py-1 font-display text-3xl leading-none tracking-[0.02em] text-yellow uppercase hover:bg-signal hover:text-black"
             >
-              elements
+              LazyDev
             </button>
             <p className="mt-4 text-sm font-medium leading-[1.5]">
-              Interactive WebGL shaders, scroll transitions, 3D scenes, and
-              React components with copyable TypeScript source.
+              Building UI, minus the busywork. Ready-to-copy animations,
+              backgrounds, UI blocks, and React components.
             </p>
             <p className="mt-3 font-mono text-xs font-medium uppercase tabular-nums">
               {totalCount} components online
@@ -64,11 +62,6 @@ export function Footer({
               <li>
                 <button type="button" onClick={onOpenDocs} className="hover:underline">
                   Docs
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={onOpenChangelog} className="hover:underline">
-                  Log
                 </button>
               </li>
             </ul>
@@ -114,7 +107,7 @@ export function Footer({
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t-2 border-black pt-6 font-mono text-[0.6875rem] font-medium uppercase">
-          <span>© 2026 ELEMENTS — ANTON / BARLOW / MARTIAN MONO</span>
+          <span>© 2026 LAZYDEV — BUILDING UI, MINUS THE BUSYWORK</span>
           <div className="flex flex-wrap items-center gap-4">
             <button type="button" onClick={() => onOpenPolicy('privacy')} className="hover:underline">
               Privacy

@@ -88,7 +88,7 @@ export default function WorkConstellation({
           ));
         })}
         {projects.map((p, i) => (
-          <a key={p.name} href={p.url} target="_blank" rel="noreferrer">
+          <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer">
             <circle cx={spots[i][0]} cy={spots[i][1]} r={18 + (i % 3) * 5} />
             <text x={spots[i][0]} y={spots[i][1] + 62}>
               {p.name}

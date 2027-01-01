@@ -37,9 +37,14 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) { .rt-item, .rt-knot { transition: none; } }`;
 
 const SAMPLE: RedThreadItem[] = [
-  { when: 'Year one', title: 'First milestone', detail: 'Replace this with your own story.' },
-  { when: 'Year two', title: 'Second milestone', detail: 'The thread ties a knot here.' },
-  { when: 'Now', title: 'Third milestone', detail: 'Add as many entries as you like.' },
+  { when: 'Chapter 01', title: 'First spark', detail: 'The idea takes shape on a blank page.' },
+  { when: 'Chapter 02', title: 'Sketch & wire', detail: 'Rough proportions and rhythm emerge.' },
+  { when: 'Chapter 03', title: 'Core prototype', detail: 'The first working interaction comes alive.' },
+  { when: 'Chapter 04', title: 'Motion tuning', detail: 'Springs, easing, and timing feel physical.' },
+  { when: 'Chapter 05', title: 'Edge cases', detail: 'Keyboard paths and reduced motion hold up.' },
+  { when: 'Chapter 06', title: 'Visual polish', detail: 'Typography, contrast, and spacing align.' },
+  { when: 'Chapter 07', title: 'Launch day', detail: 'Shipped cleanly with zero bloat.' },
+  { when: 'Chapter 08', title: 'Keep iterating', detail: 'The thread continues into the next release.' },
 ];
 
 function getScrollParent(el: HTMLElement | null): HTMLElement | null {

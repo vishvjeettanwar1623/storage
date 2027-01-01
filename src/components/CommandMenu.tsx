@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
-import type { StoredElement } from '../types/element';
+import type { ElementMeta } from '../types/element';
 
 interface CommandMenuProps {
   open: boolean;
-  elements: StoredElement[];
+  elements: ElementMeta[];
   onClose: () => void;
   onSelect: (id: string | null) => void;
 }
@@ -28,15 +28,9 @@ export function CommandMenu({ open, elements, onClose, onSelect }: CommandMenuPr
 
   useEffect(() => {
     if (open) {
-      setQuery('');
-      setActiveIndex(0);
       window.setTimeout(() => inputRef.current?.focus(), 10);
     }
   }, [open]);
-
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -83,7 +77,10 @@ export function CommandMenu({ open, elements, onClose, onSelect }: CommandMenuPr
             ref={inputRef}
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIndex(0);
+            }}
             placeholder="TYPE NAME, CATEGORY, OR PACKAGE"
             aria-label="Find element"
             className="min-w-0 flex-1 bg-transparent px-3 font-mono text-base font-medium text-black placeholder-black/60 outline-none sm:text-xs"
