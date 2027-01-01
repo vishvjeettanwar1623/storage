@@ -12,43 +12,31 @@ Frontend developers building interactive React websites and applications who wan
 
 ## Product Purpose
 
-`elements` is a self-contained copy-paste component library hosting 21 interactive WebGL shaders, scroll-driven reveals, 3D scenes, backgrounds, and UI blocks. Success means a developer can quickly find an effect, verify how it behaves across dark/grid/light stages, check its package requirements, and copy the source files with zero runtime package lock-in.
+**LazyDev** (*"Building UI, minus the busywork"*) is a self-contained copy-paste React component library at `https://lazydev-ui.vercel.app` hosting **107 registered elements** — animations, WebGL shaders, lightweight CSS backgrounds, interactive components, and UI blocks. Success means a developer can quickly find an effect, preview it live (including fullscreen), check its package requirements, and copy clean TypeScript source directly into their app with zero runtime lock-in.
 
 ## Positioning
 
-A static, self-contained library with live previews, multi-file TypeScript source, and zero package lock-in — components are owned directly in the consumer's codebase rather than imported from a black-box dependency.
+A static, self-contained library with live previews, lazy-loaded per-element source files, and zero package lock-in — components are owned directly in the consumer's codebase rather than imported from a black-box dependency.
 
 ## Operating Context
 
-Vite + React 19 + TypeScript + Tailwind CSS v4 web application with hash routing (`#/`, `#/components`, `#/components/<id>`, `#/docs`, `#/changelog`, `#/policy/<slug>`), `⌘K` command search, syntax-highlighted multi-file code viewer, and npm/pnpm/bun install snippets.
+Vite + React 19 + TypeScript 7.1 + Tailwind CSS v4 web application with History API clean routing (`/`, `/components`, `/components/<id>`, `/docs`, `/policy/<slug>`, plus a dedicated 404 page), `Find faster here` (`⌘K`) command search, syntax-highlighted code viewer, and fullscreen preview mode.
 
 ## Capabilities and Constraints
 
-- 21 stored components under `src/elements/` organized into Text Animations, Animations, Components, Backgrounds, and UI Blocks.
-- Preview stages support dark, grid, and light backgrounds with replay controls.
-- Prepared for public deployment with custom branding and licensing notes (contact/data-controller details in legal pages are still to be finalized before public launch).
-- Do not reference third-party vault or source-site names in the UI or copy.
-- Optional packages (`three`, `@hugeicons/react`, `@hugeicons/core-free-icons`) are used only by the components that require them.
+- 107 registered elements under `src/elements/` organized into `New`, `Text Animations`, `Animations`, `Components`, `Backgrounds`, and `UI Blocks`.
+- Live previews use `<PreviewErrorBoundary>` so WebGL failures never crash the page.
+- Self-hosted fonts via `@fontsource/anton`, `@fontsource/barlow`, and `@fontsource/martian-mono` (no external font CDN).
+- Aggregate anonymous visit and copy counts are tracked via Supabase RPCs (`increment_visit`, hardened whitelisted `increment_copy`) with graceful `localStorage` fallback.
+- Contact email: `charizard.pvt@gmail.com`. Security contact: `/.well-known/security.txt`.
+- Do not fabricate metrics, testimonials, or press claims.
 
 ## Brand Commitments
 
-- Name: `elements`
+- Name: **LazyDev**
+- Tagline: *Building UI, minus the busywork.*
 - Voice: plain, concise, exact, no hype.
-- Custom branding and public-ready licensing attribution must be preserved across documentation and legal pages.
-
-## Evidence on Hand
-
-- 21 working interactive components registered in `src/registry/index.ts`.
-- Lightweight CSS/SVG thumbnails in `src/components/CardThumbnail.tsx` for overview grids.
-- Legal/policy pages in `src/components/PolicyPage.tsx` (Privacy, Terms, License, Cookies, Security).
-- No customer testimonials, usage metrics, or external press claims exist — do not fabricate any.
-
-## Product Principles
-
-- Keep source code readable, standalone, and copy-pasteable with zero lock-in.
-- Separate live component specimens cleanly from calm, quiet library chrome.
-- Honor `prefers-reduced-motion` and clean up GPU/WebGL resources on unmount.
-- Keep overview grids fast by avoiding simultaneous WebGL contexts.
+- Visual identity: high-contrast Street Poster system (poster yellow `#ffd60a`, ink `#0c0c0c`, off-white `#f8f8f6`, signal orange `#ff4d1a`, crisp black borders, hard offset shadows).
 
 ## Accessibility & Inclusion
 

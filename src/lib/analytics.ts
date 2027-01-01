@@ -146,7 +146,7 @@ export async function recordCopy(elementId: string): Promise<AnalyticsSnapshot> 
       ...current.copiesById,
       [elementId]: (current.copiesById[elementId] ?? 0) + 1,
     },
-    source: isSupabaseConfigured ? 'supabase' : 'local',
+    source: 'local',
   };
   saveLocalSnapshot(optimistic);
 

@@ -83,4 +83,9 @@ describe('LazyDev catalog & deployment smoke checks', () => {
     expect(redirects).toContain('/.well-known/*');
     expect(rewriteSource).toContain('\\.well-known/');
   });
+
+  it('targets master branch in GitHub Actions CI workflow', () => {
+    const ci = readFileSync(resolve(ROOT, '.github/workflows/ci.yml'), 'utf8');
+    expect(ci).toContain('branches: [master]');
+  });
 });

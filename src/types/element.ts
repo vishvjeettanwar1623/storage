@@ -7,8 +7,6 @@ export type ElementCategory =
   | 'Components'
   | 'Backgrounds'
   | 'UI Blocks'
-  | '3D Elements'
-  | '3D Interactive'
   | 'Other';
 
 export interface ElementCodeFile {

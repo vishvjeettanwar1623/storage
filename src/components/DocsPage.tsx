@@ -54,8 +54,8 @@ export function DocsPage({
             </h2>
             <ul className="mt-4 grid flex-1 gap-3 sm:grid-cols-2">
               {[
-                'React 18 or React 19',
-                'TypeScript 5.x (strict mode)',
+                'React 19',
+                'TypeScript 5+ (built on TS 7.1)',
                 'Tailwind CSS v4',
                 'WebGL / WebGL2 for shader effects',
               ].map((req) => (
@@ -119,8 +119,9 @@ export function DocsPage({
               Usage
             </h2>
             <p className="mt-3 max-w-[65ch] text-base leading-[1.5] text-ink-muted">
-              Copy files from a component’s Code tab into your repo and import
-              them directly. Give canvas and WebGL components an explicit height.
+              Copy files from a component’s Code tab into your repo (e.g. inside{' '}
+              <code className="font-mono text-xs text-black">src/components/</code>)
+              and import them directly. Give canvas and WebGL components an explicit height.
             </p>
             <div className="mt-4 flex flex-1 flex-col overflow-hidden border-[3px] border-black bg-black">
               <div className="flex h-10 shrink-0 items-center justify-between border-b-2 border-poster/20 px-4 font-mono text-xs text-yellow uppercase">

@@ -8,8 +8,6 @@ export const CATEGORY_ORDER: ElementCategory[] = [
   'Components',
   'Backgrounds',
   'UI Blocks',
-  '3D Elements',
-  '3D Interactive',
   'Other',
 ];
 
